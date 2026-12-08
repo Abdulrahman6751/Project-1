@@ -48,11 +48,10 @@
 
 <script>
   const SUPABASE_URL = "https://eqtsihgozsuhbmhcpubh.supabase.co";
-  // مفتاح عام (publishable) مخصص للاستخدام في المتصفح، والحماية تتم عبر سياسات RLS
-  const SUPABASE_KEY = "sb_publishable_MM5b7FwN5JWEZ5b0zEyuQw_l-epIX04";
+  // مفتاح anon العام مخصص للاستخدام في المتصفح، والحماية تتم عبر سياسات RLS
+  const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVxdHNpaGdvenN1aGJtaGNwdWJoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NTI5NDAsImV4cCI6MjExMjMyODk0MH0.p_t1XaO9gwoLtJwzABTKjVQx2-x0Vl35CIMCm3ABE1g";
 
-  // المفتاح الجديد (sb_publishable_) ليس JWT، لذلك يُرسل في apikey فقط وبدون Authorization
-  const headers = { apikey: SUPABASE_KEY, "Content-Type": "application/json" };
+  const headers = { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" };
   const $ = (id) => document.getElementById(id);
 
   function setStatus(ok, text) {

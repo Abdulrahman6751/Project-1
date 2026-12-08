@@ -51,7 +51,8 @@
   // مفتاح عام (publishable) مخصص للاستخدام في المتصفح، والحماية تتم عبر سياسات RLS
   const SUPABASE_KEY = "sb_publishable_MM5b7FwN5JWEZ5b0zEyuQw_l-epIX04";
 
-  const headers = { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" };
+  // المفتاح الجديد (sb_publishable_) ليس JWT، لذلك يُرسل في apikey فقط وبدون Authorization
+  const headers = { apikey: SUPABASE_KEY, "Content-Type": "application/json" };
   const $ = (id) => document.getElementById(id);
 
   function setStatus(ok, text) {
